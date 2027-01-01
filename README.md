@@ -1,5 +1,11 @@
 # QEFA: Quality-Aware Federated Aggregation
 
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.9-orange)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.111-teal)
+![React](https://img.shields.io/badge/React-18-61dafb)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 Federated learning code, API and web dashboard for the final year project
 **"Dynamic Quality-Aware Federated Learning: A Training Dynamics Approach to Intelligent Model
 Aggregation with System-Level Explainability"** (BEng Software Engineering, Informatics Institute of
@@ -9,6 +15,8 @@ Technology / University of Westminster).
 |---|---|
 | [`backend/`](backend) | Federated training, aggregation, explainer and FastAPI service |
 | [`frontend/`](frontend) | React dashboard ([details](frontend/README.md)) |
+
+![Comparison page of the QEFA dashboard showing accuracy, convergence and per-seed results on MNIST non-IID](docs/dashboard.png)
 
 ## The idea
 
@@ -166,6 +174,19 @@ frontend/
 ## Author
 
 Rithurson Shanmugaraja. Supervised by Mr. Pubudu De Silva.
+
+## Citation
+
+```bibtex
+@thesis{shanmugaraja2026qefa,
+  author = {Shanmugaraja, Rithurson},
+  title  = {Dynamic Quality-Aware Federated Learning: A Training Dynamics Approach to
+            Intelligent Model Aggregation with System-Level Explainability},
+  type   = {BEng (Hons) thesis},
+  school = {Informatics Institute of Technology, in collaboration with the University of Westminster},
+  year   = {2026}
+}
+```
 
 ## License
 
