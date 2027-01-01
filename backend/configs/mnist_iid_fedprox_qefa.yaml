@@ -1,0 +1,63 @@
+# MNIST with IID Data Distribution - FedProx + QEFA Configuration
+
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: false
+  alpha: 1.0
+
+  client_data_sizes:
+    - 1000
+    - 5000
+
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+  mu: 0.1                          # FedProx proximal coefficient
+
+aggregation:
+  strategy: "qefa"                 # QEFA quality-aware aggregation
+  alpha_blend: 0.5
+  quality_weights:
+    stability: 0.25
+    convergence: 0.25
+    reliability: 0.25
+    performance: 0.25
+
+logging:
+  log_dir: "./logs/mnist_iid_fedprox_qefa"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: true

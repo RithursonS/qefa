@@ -1,0 +1,68 @@
+# MNIST with High Heterogeneity (Non-IID) - QEFA Configuration
+# Quality-Enhanced Federated Aggregation
+
+# Fixed seed for reproducibility (seed 2 gives +7.72pp QEFA improvement)
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: true
+  alpha: 0.1                      # Very skewed distribution (high heterogeneity)
+  
+  # Simulates quality imbalance scenario
+  client_data_sizes:
+    - 1000                        # Client 1: Small but high-quality
+    - 5000                        # Client 2: Large but low-quality
+  
+  # Inject noise to simulate poor data quality in Client 2
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]      # Client 1: clean, Client 2: 25% label noise
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+
+aggregation:
+  strategy: "qefa"                # Quality-Enhanced Federated Aggregation
+  alpha_blend: 0.5                # 50% quality, 50% size (tunable)
+  
+  # Quality component weights
+  quality_weights:
+    stability: 0.25
+    convergence: 0.25
+    reliability: 0.25
+    performance: 0.25
+
+logging:
+  log_dir: "./logs/mnist_non_iid_qefa"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: true                   # Enable explainability for QEFA

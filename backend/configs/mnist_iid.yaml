@@ -1,0 +1,60 @@
+# MNIST with IID Data Distribution
+# Baseline comparison: FedAvg with balanced, clean data
+
+# Fixed seed for reproducibility (seed 2 for consistency with Non-IID)
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: false                   # IID partitioning - random uniform distribution
+  alpha: 1.0                       # Not used in IID mode, but kept for consistency
+  
+  # Same data sizes as Non-IID for fair comparison
+  client_data_sizes:
+    - 1000                         # Client 0: 16.7% of data
+    - 5000                         # Client 1: 83.3% of data
+  
+  # Inject noise to simulate quality imbalance (same as Non-IID scenario)
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]       # Client 0: clean, Client 1: 25% label noise
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+
+aggregation:
+  strategy: "fedavg"               # Baseline - size-based weighting
+
+logging:
+  log_dir: "./logs/mnist_iid"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: false

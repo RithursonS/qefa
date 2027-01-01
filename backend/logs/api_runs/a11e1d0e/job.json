@@ -1,0 +1,34 @@
+{
+  "job_id": "a11e1d0e",
+  "mode": "non_iid",
+  "dataset": "cifar10",
+  "status": "completed",
+  "seeds": [1, 2, 3, 4],
+  "strategies": [
+    "fedavg",
+    "fedprox",
+    "qefa",
+    "fedprox_qefa"
+  ],
+  "current_seed": null,
+  "run_ids": [
+    "a11e1d0e_fedavg_s1",
+    "a11e1d0e_fedprox_s1",
+    "a11e1d0e_qefa_s1",
+    "a11e1d0e_fedprox_qefa_s1",
+    "a11e1d0e_fedavg_s2",
+    "a11e1d0e_fedprox_s2",
+    "a11e1d0e_qefa_s2",
+    "a11e1d0e_fedprox_qefa_s2",
+    "a11e1d0e_fedavg_s3",
+    "a11e1d0e_fedprox_s3",
+    "a11e1d0e_qefa_s3",
+    "a11e1d0e_fedprox_qefa_s3",
+    "a11e1d0e_fedavg_s4",
+    "a11e1d0e_fedprox_s4",
+    "a11e1d0e_qefa_s4",
+    "a11e1d0e_fedprox_qefa_s4"
+  ],
+  "created_at": "2026-04-08T05:47:34.736047",
+  "completed_at": "2026-04-08T12:00:00.000000"
+}

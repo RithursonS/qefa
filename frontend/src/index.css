@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #1e293b; }
+  ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+}
+
+@layer components {
+  .card {
+    @apply bg-card border border-border rounded-xl p-5;
+  }
+  .btn-primary {
+    @apply bg-qefa text-black font-semibold px-4 py-2 rounded-lg
+           hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-card border border-border text-slate-300 font-medium px-4 py-2
+           rounded-lg hover:border-slate-500 transition-colors;
+  }
+  .badge-fedavg  { @apply text-fedavg  bg-blue-500/10  px-2 py-0.5 rounded text-xs font-bold; }
+  .badge-fedprox { @apply text-fedprox bg-orange-500/10 px-2 py-0.5 rounded text-xs font-bold; }
+  .badge-qefa    { @apply text-qefa   bg-green-500/10  px-2 py-0.5 rounded text-xs font-bold; }
+}

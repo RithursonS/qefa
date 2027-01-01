@@ -1,0 +1,77 @@
+# Federated Learning Configuration
+federated:
+  num_clients: 2                  # Number of participating clients
+  num_rounds: 10                  # Number of federated training rounds
+  fraction_fit: 1.0               # Fraction of clients used for training
+  fraction_evaluate: 1.0          # Fraction of clients used for evaluation
+  min_fit_clients: 2              # Minimum clients needed for training
+  min_evaluate_clients: 2         # Minimum clients needed for evaluation
+  min_available_clients: 2        # Minimum clients that must be available
+
+# Dataset Configuration
+data:
+  dataset: "mnist"                # Options: mnist, cifar10, fashion_mnist
+  data_dir: "./data"              # Directory to store datasets
+  
+  # Non-IID Configuration (simulates real-world heterogeneity)
+  non_iid: true
+  alpha: 0.5                      # Dirichlet distribution parameter (lower = more skewed)
+  
+  # Client data distribution (simulates quality imbalance)
+  client_data_sizes:
+    - 1000                        # Client 1: Small dataset (Hospital A)
+    - 5000                        # Client 2: Large dataset (Hospital B)
+  
+  # Data quality simulation (for testing - Week 2)
+  inject_noise:
+    enabled: false                # Enable noise injection
+    noise_rates: [0.0, 0.3]       # Noise levels per client [clean, 30% noisy]
+
+# Model Configuration
+model:
+  architecture: "simple_cnn"      # Options: simple_cnn, resnet18
+  input_channels: 1               # 1 for MNIST/Fashion-MNIST, 3 for CIFAR-10
+  num_classes: 10                 # Number of output classes
+
+# Training Configuration
+training:
+  local_epochs: 5                 # Epochs per client per round
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"                # Options: sgd, adam
+  momentum: 0.9                   # For SGD
+  weight_decay: 0.0001
+
+# Aggregation Configuration
+aggregation:
+  strategy: "fedavg"              # Week 1: fedavg | Week 3: quality_aware
+  
+  # Quality-aware settings (Week 3)
+  quality_aware:
+    enabled: false                # Enable quality-based weighting
+    alpha: 0.7                    # Blend factor: α*quality + (1-α)*size
+    
+    # Quality components (Week 2)
+    quality_weights:
+      stability: 0.25
+      convergence: 0.25
+      reliability: 0.25
+      performance: 0.25
+
+# Logging and Evaluation
+logging:
+  log_dir: "./logs"
+  tensorboard: true               # Enable TensorBoard logging
+  save_model: true                # Save global model after each round
+  save_frequency: 5               # Save every N rounds
+  verbose: true                   # Print detailed logs
+
+evaluation:
+  test_split: 0.2                 # Test set size
+  eval_frequency: 1               # Evaluate every N rounds
+
+# Explainability (Week 3)
+explainability:
+  enabled: false                  # Enable explanation generation
+  output_dir: "./explanations"
+  detail_level: "full"            # Options: basic, full, debug

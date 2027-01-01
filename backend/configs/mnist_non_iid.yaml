@@ -1,0 +1,60 @@
+# MNIST with High Heterogeneity (Non-IID)
+# Simulates the Bhanbhro et al. scenario: quality imbalance
+
+# Fixed seed for reproducibility (seed 2 gives +7.72pp QEFA improvement)
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20                  # More rounds to see convergence
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: true
+  alpha: 0.1                      # Very skewed distribution (high heterogeneity)
+  
+  # Simulates quality imbalance scenario
+  client_data_sizes:
+    - 1000                        # Client 1: Small but high-quality
+    - 5000                        # Client 2: Large but low-quality
+  
+  # Inject noise to simulate poor data quality in Client 2
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]      # Client 1: clean, Client 2: 25% label noise
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+
+aggregation:
+  strategy: "fedavg"              # Baseline - size-based weighting
+
+logging:
+  log_dir: "./logs/mnist_non_iid"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: false

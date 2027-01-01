@@ -1,0 +1,70 @@
+# MNIST with IID Data Distribution + QEFA
+# Quality-aware aggregation with balanced class distribution
+
+# Fixed seed for reproducibility (seed 2 for consistency with Non-IID)
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: false                   # IID partitioning - random uniform distribution
+  alpha: 1.0                       # Not used in IID mode
+  
+  # Same data sizes as Non-IID for fair comparison
+  client_data_sizes:
+    - 1000                         # Client 0: Small, clean
+    - 5000                         # Client 1: Large, noisy
+  
+  # Inject noise to simulate quality imbalance
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]       # Client 0: clean, Client 1: 25% label noise
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+
+aggregation:
+  strategy: "qefa"                 # Quality-Enhanced Federated Aggregation
+  
+  # Quality component weights
+  quality_weights:
+    stability: 0.25                # Training stability (loss variance)
+    convergence: 0.25              # Learning progress
+    reliability: 0.25              # Gradient consistency
+    performance: 0.25              # Final accuracy
+  
+  # Blending factor: α*quality + (1-α)*size
+  alpha_blend: 0.5                 # 50% quality, 50% size
+
+logging:
+  log_dir: "./logs/mnist_iid_qefa"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: false

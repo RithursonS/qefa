@@ -1,0 +1,815 @@
+{
+  "run_id": "05a0f94f_fedprox_qefa_s4",
+  "job_id": "05a0f94f",
+  "strategy": "fedprox_qefa",
+  "mode": "non_iid",
+  "seed": 4,
+  "status": "completed",
+  "current_round": 20,
+  "total_rounds": 20,
+  "rounds": [
+    {
+      "round": 0,
+      "test_accuracy": 75.53,
+      "test_loss": 1.3291367825608664,
+      "train_accuracy": 84.24000000000001,
+      "train_loss": 0.6969424526924178,
+      "client_weights": [
+        0.3681360305706719,
+        0.6318639694293281
+      ],
+      "quality_weights": [
+        0.5696053944746772,
+        0.43039460552532277
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3681360305706719,
+        0.6318639694293281
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.8629,
+          "stability": 0.8629,
+          "convergence": 0.8733,
+          "reliability": 0.7566,
+          "performance": 0.959
+        },
+        "client_1": {
+          "total": 0.652,
+          "stability": 0.9962,
+          "convergence": 0.1185,
+          "reliability": 0.7677,
+          "performance": 0.7258
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 1,
+      "test_accuracy": 82.12,
+      "test_loss": 0.9775719478869209,
+      "train_accuracy": 86.12,
+      "train_loss": 0.6342963996396331,
+      "client_weights": [
+        0.3762799653361657,
+        0.6237200346638343
+      ],
+      "quality_weights": [
+        0.5858932640056648,
+        0.41410673599433534
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3762799653361657,
+        0.6237200346638343
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9047,
+          "stability": 0.9724,
+          "convergence": 0.8654,
+          "reliability": 0.7978,
+          "performance": 0.983
+        },
+        "client_1": {
+          "total": 0.6394,
+          "stability": 0.9996,
+          "convergence": 0.037,
+          "reliability": 0.7817,
+          "performance": 0.7394
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 2,
+      "test_accuracy": 85.82,
+      "test_loss": 0.6060232538194321,
+      "train_accuracy": 86.43,
+      "train_loss": 0.6136161864485487,
+      "client_weights": [
+        0.3755530257280325,
+        0.6244469742719675
+      ],
+      "quality_weights": [
+        0.5844393847893984,
+        0.41556061521060167
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3755530257280325,
+        0.6244469742719675
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9031,
+          "stability": 0.9898,
+          "convergence": 0.8182,
+          "reliability": 0.8244,
+          "performance": 0.98
+        },
+        "client_1": {
+          "total": 0.6422,
+          "stability": 0.9998,
+          "convergence": 0.0299,
+          "reliability": 0.7903,
+          "performance": 0.7486
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 3,
+      "test_accuracy": 87.11,
+      "test_loss": 0.5103847514421415,
+      "train_accuracy": 87.18,
+      "train_loss": 0.5940765912525369,
+      "client_weights": [
+        0.37865650005151436,
+        0.6213434999484856
+      ],
+      "quality_weights": [
+        0.5906463334363621,
+        0.40935366656363786
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.37865650005151436,
+        0.6213434999484856
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9265,
+          "stability": 0.9948,
+          "convergence": 0.8538,
+          "reliability": 0.8645,
+          "performance": 0.993
+        },
+        "client_1": {
+          "total": 0.6421,
+          "stability": 0.9999,
+          "convergence": 0.0229,
+          "reliability": 0.7951,
+          "performance": 0.7506
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 4,
+      "test_accuracy": 88.84,
+      "test_loss": 0.36871643145434774,
+      "train_accuracy": 87.49000000000001,
+      "train_loss": 0.5838407418103401,
+      "client_weights": [
+        0.37794838028662553,
+        0.6220516197133745
+      ],
+      "quality_weights": [
+        0.5892300939065844,
+        0.4107699060934157
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.37794838028662553,
+        0.6220516197133745
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.92,
+          "stability": 0.997,
+          "convergence": 0.8256,
+          "reliability": 0.8645,
+          "performance": 0.993
+        },
+        "client_1": {
+          "total": 0.6414,
+          "stability": 1.0,
+          "convergence": 0.0117,
+          "reliability": 0.7971,
+          "performance": 0.7568
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 5,
+      "test_accuracy": 89.49,
+      "test_loss": 0.39615496397970584,
+      "train_accuracy": 87.75999999999999,
+      "train_loss": 0.5737775963870883,
+      "client_weights": [
+        0.3790889680684017,
+        0.6209110319315984
+      ],
+      "quality_weights": [
+        0.5915112694701368,
+        0.4084887305298633
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3790889680684017,
+        0.6209110319315984
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.928,
+          "stability": 0.9987,
+          "convergence": 0.8168,
+          "reliability": 0.8994,
+          "performance": 0.997
+        },
+        "client_1": {
+          "total": 0.6408,
+          "stability": 0.9999,
+          "convergence": 0.0085,
+          "reliability": 0.7967,
+          "performance": 0.7582
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 6,
+      "test_accuracy": 92.66,
+      "test_loss": 0.35732443994893054,
+      "train_accuracy": 87.87,
+      "train_loss": 0.5609026165299612,
+      "client_weights": [
+        0.37968542056646504,
+        0.620314579433535
+      ],
+      "quality_weights": [
+        0.5927041744662634,
+        0.4072958255337365
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.37968542056646504,
+        0.620314579433535
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9326,
+          "stability": 0.9988,
+          "convergence": 0.8271,
+          "reliability": 0.9076,
+          "performance": 0.997
+        },
+        "client_1": {
+          "total": 0.6409,
+          "stability": 1.0,
+          "convergence": 0.0041,
+          "reliability": 0.7991,
+          "performance": 0.7604
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 7,
+      "test_accuracy": 90.57,
+      "test_loss": 0.3648895738414301,
+      "train_accuracy": 87.96000000000001,
+      "train_loss": 0.548079859694785,
+      "client_weights": [
+        0.38080518748480385,
+        0.6191948125151961
+      ],
+      "quality_weights": [
+        0.5949437083029411,
+        0.405056291697059
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38080518748480385,
+        0.6191948125151961
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9458,
+          "stability": 0.9993,
+          "convergence": 0.8632,
+          "reliability": 0.9229,
+          "performance": 0.998
+        },
+        "client_1": {
+          "total": 0.644,
+          "stability": 0.9999,
+          "convergence": 0.0165,
+          "reliability": 0.7982,
+          "performance": 0.7612
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 8,
+      "test_accuracy": 90.65,
+      "test_loss": 0.3825531480506586,
+      "train_accuracy": 88.04,
+      "train_loss": 0.5388318847033553,
+      "client_weights": [
+        0.38226426947167974,
+        0.6177357305283203
+      ],
+      "quality_weights": [
+        0.5978618722766929,
+        0.4021381277233072
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38226426947167974,
+        0.6177357305283203
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9587,
+          "stability": 0.9988,
+          "convergence": 0.9093,
+          "reliability": 0.9279,
+          "performance": 0.999
+        },
+        "client_1": {
+          "total": 0.6449,
+          "stability": 0.9999,
+          "convergence": 0.0218,
+          "reliability": 0.796,
+          "performance": 0.7618
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 9,
+      "test_accuracy": 92.97,
+      "test_loss": 0.3572529213259015,
+      "train_accuracy": 88.15,
+      "train_loss": 0.5322519307475052,
+      "client_weights": [
+        0.3807511642252148,
+        0.6192488357747852
+      ],
+      "quality_weights": [
+        0.594835661783763,
+        0.405164338216237
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3807511642252148,
+        0.6192488357747852
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9463,
+          "stability": 0.9991,
+          "convergence": 0.8592,
+          "reliability": 0.9291,
+          "performance": 0.998
+        },
+        "client_1": {
+          "total": 0.6446,
+          "stability": 0.9999,
+          "convergence": 0.0175,
+          "reliability": 0.796,
+          "performance": 0.765
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 10,
+      "test_accuracy": 95.42,
+      "test_loss": 0.3248028329576547,
+      "train_accuracy": 88.1,
+      "train_loss": 0.5291927352642164,
+      "client_weights": [
+        0.3821498518582629,
+        0.6178501481417371
+      ],
+      "quality_weights": [
+        0.5976330370498592,
+        0.4023669629501408
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3821498518582629,
+        0.6178501481417371
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9538,
+          "stability": 0.9994,
+          "convergence": 0.8878,
+          "reliability": 0.929,
+          "performance": 0.999
+        },
+        "client_1": {
+          "total": 0.6422,
+          "stability": 0.9999,
+          "convergence": 0.014,
+          "reliability": 0.7917,
+          "performance": 0.763
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 11,
+      "test_accuracy": 93.99,
+      "test_loss": 0.28116287448154853,
+      "train_accuracy": 88.3,
+      "train_loss": 0.5138398975400001,
+      "client_weights": [
+        0.3816986048235174,
+        0.6183013951764826
+      ],
+      "quality_weights": [
+        0.5967305429803682,
+        0.40326945701963185
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3816986048235174,
+        0.6183013951764826
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.953,
+          "stability": 0.9995,
+          "convergence": 0.867,
+          "reliability": 0.9455,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.644,
+          "stability": 0.9999,
+          "convergence": 0.0204,
+          "reliability": 0.7899,
+          "performance": 0.766
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 12,
+      "test_accuracy": 93.2,
+      "test_loss": 0.3237312208063686,
+      "train_accuracy": 88.29,
+      "train_loss": 0.5099635913303668,
+      "client_weights": [
+        0.38331394244853323,
+        0.6166860575514668
+      ],
+      "quality_weights": [
+        0.5999612182303998,
+        0.4000387817696003
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38331394244853323,
+        0.6166860575514668
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9627,
+          "stability": 0.9995,
+          "convergence": 0.9087,
+          "reliability": 0.9437,
+          "performance": 0.999
+        },
+        "client_1": {
+          "total": 0.6419,
+          "stability": 0.9999,
+          "convergence": 0.017,
+          "reliability": 0.784,
+          "performance": 0.7668
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 13,
+      "test_accuracy": 95.29,
+      "test_loss": 0.29125959114335215,
+      "train_accuracy": 88.34,
+      "train_loss": 0.5010370101802315,
+      "client_weights": [
+        0.3826751359023486,
+        0.6173248640976514
+      ],
+      "quality_weights": [
+        0.5986836051380305,
+        0.4013163948619695
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3826751359023486,
+        0.6173248640976514
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9542,
+          "stability": 0.9992,
+          "convergence": 0.8841,
+          "reliability": 0.9346,
+          "performance": 0.999
+        },
+        "client_1": {
+          "total": 0.6397,
+          "stability": 1.0,
+          "convergence": 0.0093,
+          "reliability": 0.7816,
+          "performance": 0.7678
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 14,
+      "test_accuracy": 93.59,
+      "test_loss": 0.31162685641465476,
+      "train_accuracy": 88.47999999999999,
+      "train_loss": 0.49069945180722274,
+      "client_weights": [
+        0.38370297380708274,
+        0.6162970261929173
+      ],
+      "quality_weights": [
+        0.6007392809474988,
+        0.39926071905250116
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38370297380708274,
+        0.6162970261929173
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9635,
+          "stability": 0.9996,
+          "convergence": 0.9134,
+          "reliability": 0.941,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.6404,
+          "stability": 0.9999,
+          "convergence": 0.0143,
+          "reliability": 0.7777,
+          "performance": 0.7696
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 15,
+      "test_accuracy": 95.58,
+      "test_loss": 0.2729962346033928,
+      "train_accuracy": 88.41,
+      "train_loss": 0.48764622888327164,
+      "client_weights": [
+        0.3785225424216863,
+        0.6214774575783136
+      ],
+      "quality_weights": [
+        0.590378418176706,
+        0.40962158182329395
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3785225424216863,
+        0.6214774575783136
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9235,
+          "stability": 0.9998,
+          "convergence": 0.7564,
+          "reliability": 0.9388,
+          "performance": 0.999
+        },
+        "client_1": {
+          "total": 0.6408,
+          "stability": 0.9999,
+          "convergence": 0.0194,
+          "reliability": 0.7746,
+          "performance": 0.7692
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 16,
+      "test_accuracy": 94.36,
+      "test_loss": 0.2725945229109484,
+      "train_accuracy": 88.47999999999999,
+      "train_loss": 0.4701068284187438,
+      "client_weights": [
+        0.38242861849399673,
+        0.6175713815060032
+      ],
+      "quality_weights": [
+        0.5981905703213268,
+        0.4018094296786731
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38242861849399673,
+        0.6175713815060032
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9523,
+          "stability": 0.9998,
+          "convergence": 0.8605,
+          "reliability": 0.949,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.6397,
+          "stability": 1.0,
+          "convergence": 0.0189,
+          "reliability": 0.7703,
+          "performance": 0.7696
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 17,
+      "test_accuracy": 95.11,
+      "test_loss": 0.22814612672589837,
+      "train_accuracy": 88.68,
+      "train_loss": 0.4620232383858125,
+      "client_weights": [
+        0.38336680041683147,
+        0.6166331995831685
+      ],
+      "quality_weights": [
+        0.6000669341669963,
+        0.3999330658330037
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38336680041683147,
+        0.6166331995831685
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9561,
+          "stability": 0.9998,
+          "convergence": 0.8742,
+          "reliability": 0.9505,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.6372,
+          "stability": 1.0,
+          "convergence": 0.0105,
+          "reliability": 0.7649,
+          "performance": 0.7736
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 18,
+      "test_accuracy": 94.79,
+      "test_loss": 0.27168544734152744,
+      "train_accuracy": 88.78999999999999,
+      "train_loss": 0.4537985367182694,
+      "client_weights": [
+        0.3837509590537528,
+        0.6162490409462472
+      ],
+      "quality_weights": [
+        0.6008352514408389,
+        0.39916474855916106
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.3837509590537528,
+        0.6162490409462472
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9594,
+          "stability": 0.9998,
+          "convergence": 0.8879,
+          "reliability": 0.9499,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.6374,
+          "stability": 1.0,
+          "convergence": 0.0159,
+          "reliability": 0.7578,
+          "performance": 0.7758
+        }
+      },
+      "alpha_blend": 0.5
+    },
+    {
+      "round": 19,
+      "test_accuracy": 95.39,
+      "test_loss": 0.25171255248899277,
+      "train_accuracy": 88.85,
+      "train_loss": 0.44636522871353046,
+      "client_weights": [
+        0.38060256236596246,
+        0.6193974376340375
+      ],
+      "quality_weights": [
+        0.5945384580652583,
+        0.40546154193474165
+      ],
+      "size_weights": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "final_weights": [
+        0.38060256236596246,
+        0.6193974376340375
+      ],
+      "quality_scores": {
+        "client_0": {
+          "total": 0.9407,
+          "stability": 0.9999,
+          "convergence": 0.8067,
+          "reliability": 0.9563,
+          "performance": 1.0
+        },
+        "client_1": {
+          "total": 0.6416,
+          "stability": 0.9998,
+          "convergence": 0.0356,
+          "reliability": 0.7539,
+          "performance": 0.777
+        }
+      },
+      "alpha_blend": 0.5
+    }
+  ],
+  "final_accuracy": 95.39,
+  "final_loss": 0.25171255248899277,
+  "error": null
+}

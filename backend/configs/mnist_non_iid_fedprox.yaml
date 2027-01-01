@@ -1,0 +1,58 @@
+# MNIST with High Heterogeneity (Non-IID) - FedProx Configuration
+# Proximal term limits local drift: L = L_CE + (mu/2) * ||w - w_global||^2
+
+seed: 2
+
+federated:
+  num_clients: 2
+  num_rounds: 20
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 2
+  min_evaluate_clients: 2
+  min_available_clients: 2
+
+data:
+  dataset: "mnist"
+  data_dir: "./data"
+  non_iid: true
+  alpha: 0.1                      # Very skewed distribution (high heterogeneity)
+
+  client_data_sizes:
+    - 1000                        # Client 0: Small but high-quality
+    - 5000                        # Client 1: Large but low-quality (25% label noise)
+
+  inject_noise:
+    enabled: true
+    noise_rates: [0.0, 0.25]      # Client 0: clean, Client 1: 25% label noise
+
+model:
+  architecture: "simple_cnn"
+  input_channels: 1
+  num_classes: 10
+
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+  weight_decay: 0.0001
+  mu: 0.1                         # FedProx proximal coefficient (standard value from paper)
+
+aggregation:
+  strategy: "fedavg"              # FedProx only changes client training; server aggregation is FedAvg
+
+logging:
+  log_dir: "./logs/mnist_non_iid_fedprox"
+  tensorboard: true
+  save_model: true
+  save_frequency: 5
+  verbose: true
+
+evaluation:
+  test_split: 0.2
+  eval_frequency: 1
+
+explainability:
+  enabled: false
