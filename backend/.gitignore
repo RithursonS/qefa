@@ -20,6 +20,8 @@ env/
 logs/*
 !logs/api_runs/
 !logs/comparison_plots/
+!logs/multi_seed_results/
+!logs/multi_seed_results_iid/
 *.log
 
 # Environment, editor and OS files

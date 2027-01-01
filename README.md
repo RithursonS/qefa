@@ -104,6 +104,23 @@ npm run dev
 
 Then open <http://localhost:5173>.
 
+## Command-line experiments
+
+Earlier MNIST experiments (FedAvg and FedAvg + QEFA) can be run without the API. From `backend`:
+
+```bash
+python experiments/run_multiple_seeds.py       # non-IID, 10 seeds
+python experiments/run_multiple_seeds_iid.py   # IID, 10 seeds
+```
+
+Saved outputs are in `backend/logs/multi_seed_results_iid/` and `backend/logs/multi_seed_results/`.
+
+**Note on `multi_seed_results/` (non-IID, 5 seeds):** these were produced by an earlier quality scorer
+that did not read the client metrics, so both clients received the same quality score. Client 0's
+weight is a constant 1/3, and the runs are a fixed blend of equal and size-based weighting, not QEFA.
+On seeds 1-5 this blend averaged 90.12% and the current FedAvg + QEFA averaged 90.13%, with identical
+FedAvg baselines.
+
 ## API
 
 | Method | Path | Purpose |
@@ -131,7 +148,8 @@ backend/
     data/            Dataset loading, Dirichlet partitioning, label noise
     models/          SimpleCNN, ResNet-9
   configs/           One YAML file per dataset, split and method
-  logs/api_runs/     Saved experiment runs
+  experiments/       Command-line experiment runners
+  logs/              Saved experiment runs and plots
   demo_images/       CIFAR-10 sample images for the predictor
   mnist_samples/     MNIST sample images for the predictor
 frontend/
